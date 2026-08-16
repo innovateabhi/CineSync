@@ -1,0 +1,896 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    min-height: 100vh;
+}
+
+.room-navbar {
+    height: 70px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 4%;
+
+    border-bottom: 1px solid #27272a;
+}
+
+.logo {
+    font-size: 26px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: #e50914;
+}
+
+.room-code {
+    color: #a1a1aa;
+}
+
+.room-code strong {
+    color: white;
+}
+
+.room-navbar a {
+    color: white;
+    text-decoration: none;
+}
+
+.watch-room {
+
+    display: grid;
+
+    grid-template-columns: 1fr 350px;
+
+    min-height: calc(100vh - 70px);
+}
+
+.video-section {
+
+    padding: 25px;
+
+}
+
+.video-container {
+
+    width: 100%;
+
+    background: black;
+
+    border-radius: 12px;
+
+    overflow: hidden;
+}
+
+.video-container video {
+
+    display: block;
+
+    width: 100%;
+
+    max-height: 75vh;
+
+    background: black;
+}
+
+.movie-info {
+
+    padding: 20px 5px;
+}
+
+.movie-info h1 {
+
+    font-size: 24px;
+
+    margin-bottom: 10px;
+}
+
+.movie-info p {
+
+    color: #a1a1aa;
+
+    line-height: 1.6;
+}
+
+.room-sidebar {
+
+    border-left: 1px solid #27272a;
+
+    background: #111111;
+
+    padding: 20px;
+}
+
+.sidebar-section {
+
+    padding-bottom: 25px;
+
+    margin-bottom: 25px;
+
+    border-bottom: 1px solid #27272a;
+}
+
+.sidebar-section h2 {
+
+    font-size: 17px;
+
+    margin-bottom: 15px;
+}
+
+.chat-placeholder {
+
+    color: #71717a;
+
+    padding: 30px 0;
+
+    text-align: center;
+}
+
+@media (max-width: 900px) {
+
+    .watch-room {
+
+        grid-template-columns: 1fr;
+    }
+
+    .room-sidebar {
+
+        border-left: none;
+
+        border-top: 1px solid #27272a;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .room-navbar {
+
+        padding: 0 5%;
+
+    }
+
+    .room-code {
+
+        font-size: 13px;
+    }
+
+    .video-section {
+
+        padding: 10px;
+    }
+
+}
+
+.participants {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.participant {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 10px;
+
+    background: #18181b;
+
+    border-radius: 8px;
+}
+
+.participant-avatar {
+    width: 34px;
+    height: 34px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #27272a;
+
+    border-radius: 50%;
+
+    font-weight: 700;
+}
+
+.participant span {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.participant small {
+    color: #e50914;
+    font-size: 11px;
+}
+
+.chat-section {
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-messages {
+    height: 300px;
+
+    overflow-y: auto;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 10px;
+
+    padding: 10px 0;
+
+    margin-bottom: 10px;
+}
+
+.chat-message {
+    padding: 8px 10px;
+
+    background: #18181b;
+
+    border-radius: 8px;
+}
+
+.chat-message.own-message {
+    background: #27272a;
+}
+
+.chat-user {
+    font-size: 12px;
+
+    font-weight: 700;
+
+    margin-bottom: 4px;
+}
+
+.chat-text {
+    font-size: 14px;
+
+    color: #d4d4d8;
+
+    word-break: break-word;
+}
+
+.chat-form {
+    display: flex;
+
+    gap: 8px;
+}
+
+.chat-form input {
+    flex: 1;
+
+    min-width: 0;
+
+    padding: 10px;
+
+    border: 1px solid #3f3f46;
+
+    border-radius: 6px;
+
+    background: #09090b;
+
+    color: white;
+
+    outline: none;
+}
+
+.chat-form input:focus {
+    border-color: #71717a;
+}
+
+.chat-form button {
+    padding: 10px 14px;
+
+    border: none;
+
+    border-radius: 6px;
+
+    background: #e50914;
+
+    color: white;
+
+    cursor: pointer;
+}
+
+
+/* =========================================
+   VOICE CHAT
+   ========================================= */
+
+.voice-section {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.voice-section h2 {
+    margin-bottom: 4px;
+}
+
+.voice-button {
+    width: 100%;
+
+    padding: 12px 16px;
+
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+
+    background: #18181b;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.voice-button:hover {
+    background: #27272a;
+    border-color: #52525b;
+}
+
+.voice-button:active {
+    transform: scale(0.98);
+}
+
+.voice-button.active {
+    background: #166534;
+    border-color: #22c55e;
+}
+
+.voice-status {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 9px 10px;
+
+    border-radius: 7px;
+
+    background: #18181b;
+
+    color: #a1a1aa;
+
+    font-size: 12px;
+}
+
+.voice-status::before {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #71717a;
+}
+
+.voice-status.connected {
+    color: #bbf7d0;
+}
+
+.voice-status.connected::before {
+    background: #22c55e;
+
+    box-shadow:
+        0 0 0 3px rgba(34, 197, 94, 0.15);
+}
+
+.voice-status.error {
+    color: #fecaca;
+}
+
+.voice-status.error::before {
+    background: #ef4444;
+}
+
+
+/* =========================================
+   VOICE PARTICIPANTS
+   ========================================= */
+
+.voice-participants {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    margin-top: 4px;
+}
+
+.voice-participant {
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 9px 10px;
+
+    border-radius: 8px;
+
+    background: #18181b;
+
+    border: 1px solid transparent;
+}
+
+.voice-participant-info {
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.voice-participant-avatar {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #27272a;
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.voice-participant-name {
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+
+    white-space: nowrap;
+
+    font-size: 13px;
+}
+
+.voice-indicator {
+    font-size: 15px;
+
+    opacity: 0.9;
+}
+
+
+/* =========================================
+   MOBILE
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .voice-button {
+        min-height: 44px;
+    }
+
+    .voice-status {
+        min-height: 40px;
+    }
+
+}
+
+/* =========================================
+   VOICE CONTROLS
+   ========================================= */
+
+.voice-control-button {
+    width: 100%;
+    padding: 11px 14px;
+    margin-top: 8px;
+
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+
+    background: #18181b;
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        transform 0.2s ease;
+}
+
+.voice-control-button:hover {
+    background: #27272a;
+    border-color: #52525b;
+}
+
+.voice-control-button:active {
+    transform: scale(0.98);
+}
+
+.voice-control-button.muted {
+    background: #7f1d1d;
+    border-color: #ef4444;
+}
+
+.leave-voice-button {
+    background: #27272a;
+}
+
+.leave-voice-button:hover {
+    background: #3f3f46;
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| MEMBER VIDEO CONTROLS
+|--------------------------------------------------------------------------
+|
+| Members get native browser video controls, but the
+| timeline/progress/seek controls are hidden.
+|
+| Members still have:
+|
+|   - Play / Pause
+|   - Volume
+|   - Fullscreen
+|
+| Members do NOT have:
+|
+|   - Progress bar
+|   - Seek bar
+|   - Seek backward
+|   - Seek forward
+|
+|--------------------------------------------------------------------------
+*/
+
+
+/*
+|--------------------------------------------------------------------------
+| Chrome / Edge / Chromium
+|--------------------------------------------------------------------------
+*/
+
+body.member-mode
+#moviePlayer::-webkit-media-controls-timeline {
+
+    display: none !important;
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Hide current time
+|--------------------------------------------------------------------------
+*/
+
+body.member-mode
+#moviePlayer::-webkit-media-controls-current-time-display {
+
+    display: none !important;
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Hide remaining duration
+|--------------------------------------------------------------------------
+*/
+
+body.member-mode
+#moviePlayer::-webkit-media-controls-time-remaining-display {
+
+    display: none !important;
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Hide seek backward button
+|--------------------------------------------------------------------------
+*/
+
+body.member-mode
+#moviePlayer::-webkit-media-controls-seek-back-button {
+
+    display: none !important;
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Hide seek forward button
+|--------------------------------------------------------------------------
+*/
+
+body.member-mode
+#moviePlayer::-webkit-media-controls-seek-forward-button {
+
+    display: none !important;
+
+}
+
+
+/*
+|--------------------------------------------------------------------------
+| Prevent accidental text selection around video
+|--------------------------------------------------------------------------
+*/
+
+body.member-mode
+#moviePlayer {
+
+    user-select: none;
+    -webkit-user-select: none;
+
+}
+
+
+/* =========================================================
+   MEMBER VIDEO CONTROLS
+   ========================================================= */
+
+.member-video-controls {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 0;
+
+    z-index: 20;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   PLAY / PAUSE BUTTON
+   ========================================================= */
+
+.member-play-pause-button {
+    position: absolute;
+
+    left: 16px;
+    bottom: 16px;
+
+    width: 90px;
+    height: 55px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: rgba(15, 15, 15, 0.82);
+    color: #ffffff;
+
+    font-size: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.35);
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.member-play-pause-button:hover {
+    background: rgba(35, 35, 35, 0.95);
+
+    box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.45);
+}
+
+
+.member-play-pause-button:active {
+    transform: scale(0.93);
+}
+
+
+/* =========================================================
+   FULLSCREEN BUTTON
+   ========================================================= */
+
+.member-fullscreen-button {
+    position: absolute;
+
+    right: 16px;
+    bottom: 16px;
+
+    width: 90px;
+    height: 55px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    background: rgba(15, 15, 15, 0.82);
+    color: #ffffff;
+
+    font-size: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    pointer-events: auto;
+
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.35);
+
+    transition:
+        background 0.2s ease,
+        transform 0.15s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.member-fullscreen-button:hover {
+    background: rgba(35, 35, 35, 0.95);
+
+    box-shadow:
+        0 5px 16px rgba(0, 0, 0, 0.45);
+}
+
+
+.member-fullscreen-button:active {
+    transform: scale(0.93);
+}
+
+
+/* =========================================================
+   VIDEO CONTAINER
+   ========================================================= */
+
+.video-container {
+    position: relative;
+}
+
+
+/* =========================================================
+   MEMBER VIDEO
+   ========================================================= */
+
+body.member-mode #moviePlayer::-webkit-media-controls {
+    display: none !important;
+}
+
+body.member-mode #moviePlayer::-webkit-media-controls-enclosure {
+    display: none !important;
+}
+
+
+/* =========================================================
+   MEMBER CONTROL VISIBILITY
+   ========================================================= */
+
+body.member-mode .member-video-controls {
+    display: block;
+}
+
+body.host-mode .member-video-controls {
+    display: none !important;
+}
+
+
+/* =========================================================
+   FULLSCREEN
+   ========================================================= */
+
+.video-container:fullscreen {
+    width: 100vw;
+    height: 100vh;
+
+    background: #000;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+}
+
+
+.video-container:fullscreen #moviePlayer {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+
+.video-container:fullscreen .member-video-controls {
+    position: absolute;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 0;
+
+    z-index: 9999;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 600px) {
+
+    .member-play-pause-button {
+        left: 10px;
+        bottom: 10px;
+
+        width: 42px;
+        height: 36px;
+
+        font-size: 17px;
+    }
+
+
+    .member-fullscreen-button {
+        right: 10px;
+        bottom: 10px;
+
+        width: 42px;
+        height: 36px;
+
+        font-size: 18px;
+    }
+
+}
