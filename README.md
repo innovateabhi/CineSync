@@ -1,0 +1,2 @@
+# CineSync
+Watch Together, Anywhere
